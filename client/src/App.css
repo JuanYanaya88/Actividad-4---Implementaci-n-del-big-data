@@ -1,0 +1,196 @@
+/* ==========================================================================
+   Estilos para la aplicación de Gestión de Docentes Universitarios (Dark Mode)
+   Diseñado para igualar con precisión el mockup proporcionado.
+   ========================================================================== */
+
+/* Reset general y configuración base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1e2530; /* Fondo general oscuro azulado */
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Contenedor principal de la aplicación */
+.app-container {
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Encabezado / Título */
+.header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.header p {
+  font-size: 13px;
+  color: #8595a6; /* Texto secundario gris azulado */
+}
+
+/* Formulario de Registro */
+.docente-form {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 columnas idénticas al mockup */
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+/* Grupos de campos individuales (Etiqueta + Input) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 13px;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+.form-group input {
+  background-color: #252d3a; /* Fondo de inputs oscuro */
+  border: 1px solid #333f52;  /* Borde sutil */
+  border-radius: 6px;
+  padding: 11px 14px;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #52637a; /* Placeholder tenue */
+}
+
+.form-group input:focus {
+  border-color: #1d8cf8;
+  box-shadow: 0 0 0 2px rgba(29, 140, 248, 0.2);
+}
+
+/* Botón Registrar full width dentro del grid */
+.submit-button {
+  grid-column: 1 / -1; /* Ocupa las 5 columnas completamente */
+  background-color: #1d8cf8; /* Azul brillante del mockup */
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 10px;
+}
+
+.submit-button:hover {
+  background-color: #1576d2;
+}
+
+.submit-button:active {
+  transform: scale(0.99);
+}
+
+/* Contenedor y Tabla de Registros */
+.table-container {
+  background-color: #212936; /* Contenedor de la tabla ligeramente más claro */
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+  padding: 10px 16px;
+  overflow-x: auto; /* Soporte para pantallas pequeñas */
+}
+
+.docentes-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.docentes-table th {
+  padding: 16px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  border-bottom: 1px solid #384556;
+}
+
+.docentes-table td {
+  padding: 16px 12px;
+  font-size: 13.5px;
+  color: #cbd5e1;
+  border-bottom: 1px solid #2b3545;
+  vertical-align: middle;
+}
+
+/* Quita el borde inferior del último registro */
+.docentes-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Columna de acciones y botones */
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-btn, .delete-btn {
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #ffffff;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.edit-btn {
+  background-color: #22c55e; /* Verde del botón Editar */
+}
+
+.delete-btn {
+  background-color: #ef4444; /* Rojo del botón Eliminar */
+}
+
+.edit-btn:hover, .delete-btn:hover {
+  opacity: 0.9;
+}
+
+/* Adaptabilidad para pantallas medianas y pequeñas (Responsive) */
+@media (max-width: 1100px) {
+  .docente-form {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .docente-form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .docente-form {
+    grid-template-columns: 1fr;
+  }
+}
